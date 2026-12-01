@@ -37,14 +37,6 @@
       "rev": "2a6940af80375532e5e9e7c1f2fc6319a1b7a69d",
       "src": "https://github.com/mason-org/mason.nvim"
     },
-    "mini.icons": {
-      "rev": "5d58117d176c133f4cb5585ec8cb3450881c89a0",
-      "src": "https://github.com/nvim-mini/mini.icons"
-    },
-    "nightfox.nvim": {
-      "rev": "d3e8b1acc095baf57af81bb5e89fe7c4359eb619",
-      "src": "https://github.com/EdenEast/nightfox.nvim"
-    },
     "nvim-autopairs": {
       "rev": "3172f40c16563db871a58f20d205c710ad782311",
       "src": "https://github.com/windwp/nvim-autopairs"
@@ -54,7 +46,7 @@
       "src": "https://github.com/neovim/nvim-lspconfig"
     },
     "nvim-treesitter": {
-      "rev": "52773f0d13a0c11d0c3ef33c14ab6ecc1c17148b",
+      "rev": "d3b72927d068ca6d30a7e2abf2eea660a14414a9",
       "src": "https://github.com/nvim-treesitter/nvim-treesitter"
     },
     "nvim-ts-autotag": {
