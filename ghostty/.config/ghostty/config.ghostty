@@ -1,5 +1,6 @@
 font-feature = -calt, -liga, -dlig
 font-style = Regular
+font-size = 22
 confirm-close-surface = false 
 background = #000000
 foreground = #ffffff

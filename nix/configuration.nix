@@ -1,173 +1,255 @@
+```nix
 { config, lib, pkgs, ... }:
 
 {
-  imports =
-    [ 
-      ./hardware-configuration.nix
-    ];
+  imports = [
+    ./hardware-configuration.nix
+  ];
 
-  boot.loader.systemd-boot.enable = true;
-  boot.loader.efi.canTouchEfiVariables = true;
+  # ─────────────────────────────────────────────
+  # Boot
+  # ─────────────────────────────────────────────
 
-  networking.hostName = "nixos"; 
+  boot.loader = {
+    systemd-boot.enable = true;
+    efi.canTouchEfiVariables = true;
+  };
 
-  networking.networkmanager.enable = true;
+  boot.kernel.sysctl = {
+    "vm.swappiness" = 180;
+  };
+
+  # ─────────────────────────────────────────────
+  # Networking & Locale
+  # ─────────────────────────────────────────────
+
+  networking = {
+    hostName = "nixos";
+    networkmanager.enable = true;
+  };
 
   time.timeZone = "Asia/Riyadh";
 
   i18n.defaultLocale = "en_US.UTF-8";
+
   console = {
-    font = "Lat2-Terminus16";
+    # font = "Lat2-Terminus16";
+    font = "ter-116n";
     keyMap = "us";
+    packages = with pkgs; [
+      terminus_font
+    ];
   };
+
+  # ─────────────────────────────────────────────
+  # Hardware & Graphics
+  # ─────────────────────────────────────────────
+
+  hardware.cpu.intel.updateMicrocode = true;
+
+  hardware.graphics = {
+    enable = true;
+    enable32Bit = true;
+  };
+
+  services.xserver = {
+    enable = false;
+    videoDrivers = [ "nvidia" ];
+  };
+
+  hardware.nvidia = {
+    open = true;
+    modesetting.enable = true;
+    nvidiaSettings = true;
+    package = config.boot.kernelPackages.nvidiaPackages.stable;
+  };
+
+  # ─────────────────────────────────────────────
+  # Fonts
+  # ─────────────────────────────────────────────
+
+  fonts = {
+    enableDefaultPackages = true;
+
+    packages = with pkgs; [
+      nerd-fonts.jetbrains-mono
+      nerd-fonts.hack
+      nerd-fonts.liberation
+
+      noto-fonts
+      noto-fonts-color-emoji
+    ];
+  };
+
+  # ─────────────────────────────────────────────
+  # Desktop Environment & Window Manager
+  # ─────────────────────────────────────────────
+
+  programs.hyprland = {
+    enable = true;
+    xwayland.enable = true;
+  };
+
+  services.displayManager.ly.enable = true;
+
+  # XDG Desktop Portals
+  xdg.portal = {
+    enable = true;
+
+    extraPortals = with pkgs; [
+      xdg-desktop-portal-gtk
+    ];
+  };
+
+  # ─────────────────────────────────────────────
+  # Audio
+  # ─────────────────────────────────────────────
 
   services.pipewire = {
     enable = true;
+
+    alsa = {
+      enable = true;
+      support32Bit = true;
+    };
+
     pulse.enable = true;
   };
 
-  users.users.alice = {
-    isNormalUser = true;
-    extraGroups = [ "wheel" "libvirtd" ]; 
-  };
+  security.rtkit.enable = true;
 
-  environment.systemPackages = with pkgs; [
-	neovim
-	git
-	gh
-	btop
-	fastfetch
-	curl
-	wget
-	tmux
-	stow
-	chromium
-  evince
-  alsa-utils
+  # ─────────────────────────────────────────────
+  # Security & Authentication
+  # ─────────────────────────────────────────────
 
-	adwaita-icon-theme
-	dconf
+  security.polkit.enable = true;
 
-	unzip
-	zip
-	gzip
+  services.gnome.gnome-keyring.enable = true;
 
-  ente-auth
-  _1password-gui
-
-
-
-	vim
-
-  waypaper
-
-  lua-language-server
-  gearlever
-  flatpak
-
-
-	# hyprland
-	ghostty
-	waybar
-	rofi
-	mako
-	swaybg
-	grim
-	slurp
-	swappy
-	wl-clipboard
-	cliphist
-  hyprpolkitagent
-	nautilus
-	wiremix
-	pavucontrol
-	networkmanagerapplet
-	xdg-desktop-portal-gtk
-	xdg-desktop-portal
-	xdg-utils
-	xdg-user-dirs
-
-	nodejs
-	tree-sitter
-	tree
-	
-  nerd-fonts.jetbrains-mono
-  nerd-fonts.hack
-  nerd-fonts.liberation
-
-	
-  seahorse
-  libsecret
-  gnome-keyring
-
-
-	openssl
-
-  ripgrep
-  fzf
-  fd
-	# Rust
-	rustup
-
-	# idk
-	gcc
-	gnumake
-	binutils
-	pkg-config
-	autoconf
-	libtool
-	patch
-	bison
-	flex
-  ];
-
-  nixpkgs.config.allowUnfree = true;
-
-  hardware.cpu.intel.updateMicrocode = true;
-  
-  hardware.graphics = {
-	enable = true;
-	enable32Bit = true;
-  };
-
-  services.xserver.videoDrivers = [ "nvidia" ];
-
-  hardware.nvidia = {
-	open = true;
-	modesetting.enable = true;
-	nvidiaSettings = true;
-	package = config.boot.kernelPackages.nvidiaPackages.stable;
-  };
-  
-
-
-  services = {
-    desktopManager.plasma6.enable = true;
-  };
-
-  programs.hyprland = {
-  	enable = true;
-  	xwayland.enable = true;
+  security.pam.services = {
+    ly.enableGnomeKeyring = true;
+    login.enableGnomeKeyring = true;
   };
 
   programs.dconf.enable = true;
 
+  # ─────────────────────────────────────────────
+  # User Accounts
+  # ─────────────────────────────────────────────
 
-  services.displayManager.ly.enable = true;
-  services.xserver.enable = false;
+  users.users.alice = {
+    isNormalUser = true;
+    extraGroups = [
+      "wheel"
+      "libvirtd"
+    ];
+  };
 
-  security.polkit.enable = true;
-  services.gnome.gnome-keyring.enable = true;
+  # ─────────────────────────────────────────────
+  # System Packages
+  # ─────────────────────────────────────────────
 
-  security.pam.services.ly.enableGnomeKeyring = true;
-  security.pam.services.login.enableGnomeKeyring = true;
+  nixpkgs.config.allowUnfree = true;
+
+  environment.systemPackages = with pkgs; [
+
+    # CLI essentials
+    neovim
+    vim
+    git
+    gh
+    curl
+    wget
+    unzip
+    zip
+    gzip
+    openssl
+
+    # System monitoring & utilities
+    btop
+    fastfetch
+    tmux
+    stow
+    tree
+
+    # Browsers & applications
+    chromium
+    evince
+    ente-auth
+    _1password-gui
+    gearlever
+
+    # Appearance & desktop configuration
+    adwaita-icon-theme
+    dconf
+    waypaper
+
+    # Hyprland ecosystem
+    ghostty
+    waybar
+    rofi
+    mako
+    swaybg
+    grim
+    slurp
+    swappy
+    wl-clipboard
+    cliphist
+    hyprpolkitagent
+
+    # File manager & desktop integration
+    nautilus
+    xdg-utils
+    xdg-user-dirs
+
+    # Audio utilities
+    alsa-utils
+    wiremix
+    pavucontrol
+    networkmanagerapplet
+
+    # Authentication & secrets
+    seahorse
+    libsecret
+    gnome-keyring
+
+    # Development tools
+    nodejs
+    tree-sitter
+    lua-language-server
+    ripgrep
+    fzf
+    fd
+
+    # Rust
+    rustup
+
+    # C / C++ toolchain
+    gcc
+    gnumake
+    binutils
+    pkg-config
+    autoconf
+    libtool
+    patch
+    bison
+    flex
+  ];
+
+  # ─────────────────────────────────────────────
+  # Environment Variables
+  # ─────────────────────────────────────────────
 
   environment.sessionVariables = {
     XCURSOR_THEME = "Adwaita";
-    XCURSOR_SIZE= "24";
-  	NIXOS_OZONE_WL = "1";
+    XCURSOR_SIZE = "24";
+    NIXOS_OZONE_WL = "1";
     PATH = [ "$HOME/.cargo/bin" ];
   };
+
+  # ─────────────────────────────────────────────
+  # Bash
+  # ─────────────────────────────────────────────
 
   programs.bash = {
     enable = true;
@@ -191,33 +273,33 @@
     shellAliases = {
       ls = "ls --color=auto";
       grep = "grep --color=auto";
+      enix = "sudo -E nvim /etc/nixos/configuration.nix";
     };
   };
 
-  programs.bash.shellAliases = {
-    enix= "sudo -E nvim /etc/nixos/configuration.nix";
+  # ─────────────────────────────────────────────
+  # Memory Management
+  # ─────────────────────────────────────────────
 
-  };
-
-  # -- Zram
-  
   systemd.oomd.enable = true;
-  
+
   zramSwap = {
     enable = true;
     priority = 100;
-    algorithm = "zstd"; 
+    algorithm = "zstd";
   };
 
-  # virtualization
-  virtualisation.libvirtd.enable = true; 
+  # ─────────────────────────────────────────────
+  # Virtualization
+  # ─────────────────────────────────────────────
+
+  virtualisation.libvirtd.enable = true;
   programs.virt-manager.enable = true;
 
+  # ─────────────────────────────────────────────
+  # NixOS Version
+  # ─────────────────────────────────────────────
 
-  # -- kernel Swappiness
-  boot.kernel.sysctl."vm.swappiness" = 180;
-
-  system.stateVersion = "26.05"; 
-
+  system.stateVersion = "26.05";
 }
-
+```
