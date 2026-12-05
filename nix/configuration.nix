@@ -130,7 +130,6 @@
     login.enableGnomeKeyring = true;
   };
 
-  programs.dconf.enable = true;
 
   # ─────────────────────────────────────────────
   # User Accounts
@@ -234,6 +233,25 @@
     bison
     flex
   ];
+
+
+  # ─────────────────────────────────────────────
+  # GNOME Appearance (GTK)
+  # ─────────────────────────────────────────────
+
+  programs.dconf = {
+    enable = true;
+
+    profiles.user.databases = [{
+      settings = {
+        "org/gnome/desktop/interface" = {
+          color-scheme = "prefer-dark";
+          gtk-theme = "Adwaita";
+          icon-theme = "Adwaita";
+        };
+      };
+    }];
+  };
 
   # ─────────────────────────────────────────────
   # Environment Variables
