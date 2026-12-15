@@ -1,6 +1,12 @@
 #!/usr/bin/env bash
 set -euo pipefail
 file=nix/configuration.nix
+if [[ "$file" -ef /etc/nixos/configuration.nix ]]; then
+  git diff --cached --quiet -- "$file" || exit 1
+  git diff --quiet -- "$file" && exit 0
+  nix-instantiate --parse "$file" >/dev/null
+  exec git commit --only -m "Update NixOS configuration" -- "$file"
+fi
 base=$(git rev-parse --git-path nixos-last-live)
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
