@@ -218,6 +218,7 @@
     ripgrep
     fzf
     fd
+    zoxide
 
     # Rust
     rustup
@@ -232,6 +233,10 @@
     patch
     bison
     flex
+
+    # AI
+    chatgpt
+    codex
   ];
 
 
@@ -285,6 +290,8 @@
       shopt -s checkwinsize
 
       export PATH="$HOME/.cargo/bin:$PATH"
+
+      eval "$(zoxide init bash --cmd cd)"
     '';
 
     shellAliases = {
