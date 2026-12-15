@@ -311,6 +311,7 @@
   # ─────────────────────────────────────────────
 
   virtualisation.libvirtd.enable = true;
+  programs.nix-ld.enable = true;
   programs.virt-manager.enable = true;
 
   # ─────────────────────────────────────────────
