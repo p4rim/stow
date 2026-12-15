@@ -1,0 +1,8 @@
+[Unit]
+Description=Watch the live NixOS configuration
+
+[Path]
+PathChanged=/etc/nixos/configuration.nix
+
+[Install]
+WantedBy=default.target

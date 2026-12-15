@@ -1,0 +1,10 @@
+[Unit]
+Description=Commit live NixOS configuration changes to Stow
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/Documents/stow
+ExecStart=/run/current-system/sw/bin/bash nix/sync-config.sh
+
+[Install]
+WantedBy=default.target
