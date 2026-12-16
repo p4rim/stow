@@ -2,7 +2,7 @@
 
 {
   imports = [
-    ./hardware-configuration.nix
+    /etc/nixos/hardware-configuration.nix
   ];
 
   # ─────────────────────────────────────────────
@@ -151,6 +151,10 @@
 
   environment.systemPackages = with pkgs; [
 
+
+    # Text Editors
+    zed-editor
+
     # CLI essentials
     neovim
     vim
@@ -219,6 +223,7 @@
     fzf
     fd
     zoxide
+    cloc
 
     # Rust
     rustup

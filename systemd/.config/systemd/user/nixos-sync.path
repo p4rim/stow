@@ -1,9 +1,0 @@
-[Unit]
-Description=Watch the live NixOS configuration
-
-[Path]
-PathChanged=/etc/nixos/configuration.nix
-PathChanged=%h/Documents/stow/nix/configuration.nix
-
-[Install]
-WantedBy=default.target
