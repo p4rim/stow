@@ -233,6 +233,7 @@
     gnumake
     binutils
     pkg-config
+    ncurses
     autoconf
     libtool
     patch
