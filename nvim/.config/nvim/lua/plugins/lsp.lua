@@ -143,7 +143,8 @@ require("mason-lspconfig").setup({
 	automatic_enable = servers,
 })
 
-require("core.quiet").setup(servers)
+vim.lsp.enable("nixd")
+require("core.quiet").setup(vim.list_extend(vim.deepcopy(servers), { "nixd" }))
 
 require("mason-tool-installer").setup({
 	ensure_installed = {

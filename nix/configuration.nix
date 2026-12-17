@@ -219,6 +219,7 @@
     nodejs
     tree-sitter
     lua-language-server
+    nixd
     ripgrep
     fzf
     fd
