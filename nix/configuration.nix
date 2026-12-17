@@ -304,7 +304,7 @@
     shellAliases = {
       ls = "ls --color=auto";
       grep = "grep --color=auto";
-      enix = "sudo -E nvim /etc/nixos/configuration.nix";
+      enix = "nvim /etc/nixos/configuration.nix";
     };
   };
 
