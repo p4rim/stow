@@ -10,7 +10,10 @@ cursor-style-blink = true
 keybind = alt+up=scroll_page_lines:-3
 keybind = alt+down=scroll_page_lines:3
 
-theme = dark:3024 Night,light:3024 Day
+# theme = Glacier
+# theme = "Zacess Yellow on Black"
+# theme = "Sequoia Monochrome Dark"
+theme = "Cursor Dark"
 
 
 # font-family = JetBrains Mono Nerd Font
