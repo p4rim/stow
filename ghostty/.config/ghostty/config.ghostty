@@ -1,3 +1,4 @@
+app-notifications = no-clipboard-copy
 font-feature = -calt, -liga, -dlig
 font-style = Regular
 font-size = 22
@@ -8,6 +9,8 @@ shell-integration-features = no-cursor
 cursor-style-blink = true
 keybind = alt+up=scroll_page_lines:-3
 keybind = alt+down=scroll_page_lines:3
+
+theme = dark:3024 Night,light:3024 Day
 
 
 # font-family = JetBrains Mono Nerd Font
