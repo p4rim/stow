@@ -1,12 +1,12 @@
 --
 -- Vim Theme
-vim.opt.termguicolors = true
+-- vim.opt.termguicolors = true
 -- vim.opt.background = "light"
 -- vim.cmd.colorscheme("vim")
 
 -- Other
 vim.opt.termguicolors = true
-
+--
 vim.pack.add({
 	"https://github.com/RRethy/base16-nvim",
 })

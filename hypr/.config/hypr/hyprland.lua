@@ -37,10 +37,10 @@ hl.config({
 
 		border_size = 1,
 
-		col = {
-			active_border = "rgba(ffffffff)",
-			inactive_border = "rgba(00000000)",
-		},
+		-- col = {
+		-- 	active_border = "rgba(ffffffff)",
+		-- 	inactive_border = "rgba(00000000)",
+		-- },
 
 		-- col = {
 		-- 	active_border = "rgba(c4a7e7ff)",
