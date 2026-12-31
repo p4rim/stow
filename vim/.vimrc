@@ -55,6 +55,7 @@ filetype plugin indent on
 
 packadd comment
 
+autocmd FileType * setlocal formatoptions-=r formatoptions-=o
 autocmd FileType c,cpp setlocal commentstring=//\ %s
 
 " Commands
